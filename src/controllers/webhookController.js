@@ -13,9 +13,9 @@ async function handleWebhook(req, res) {
         if (event === "message") {
             // Extract message text from payload
             const from = payload.key.remoteJid;
-            const message = 
-                payload.message?.conversation ||
-                payload.message?.extendedTextMessage?.text ||
+            const message =
+                payload.message ? .conversation ||
+                payload.message ? .extendedTextMessage ? .text ||
                 "";
 
             // Process incoming message

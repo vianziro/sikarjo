@@ -3,8 +3,8 @@ const fs = require("fs");
 const path = require("path");
 const { DateTime } = require("luxon");
 
-class Config {
-    #config;
+class Config {#
+    config;
 
     constructor() {
         const configPath = path.join(__dirname, "../config.toml");
@@ -18,7 +18,7 @@ class Config {
             name: base["name"],
             port: base["port"],
             environment: base["environment"],
-            logLevel: base["log_level"]
+            logLevel: base["log_level"],
         };
     }
 
@@ -26,7 +26,7 @@ class Config {
         const base = this.#config["bot_setting"];
         return {
             requestTimeout: base["request_timeout"],
-            timezone: base["timezone"]
+            timezone: base["timezone"],
         };
     }
 
@@ -37,7 +37,7 @@ class Config {
             port: base["port"],
             database: base["name"],
             user: base["username"],
-            password: base["password"]
+            password: base["password"],
         };
     }
 
@@ -45,7 +45,7 @@ class Config {
         const base = this.#config["waha"];
         return {
             baseUrl: base["base_url"],
-            apiKey: base["api_key"]
+            apiKey: base["api_key"],
         };
     }
 
@@ -54,20 +54,20 @@ class Config {
         return {
             enabled: base["enabled"],
             token: base["token"],
-            endpoint: base["endpoint"]
+            endpoint: base["endpoint"],
         };
     }
 
     get lang() {
         const base = this.#config["language"];
         return {
-            bot_ready: base["bot_ready"]
+            bot_ready: base["bot_ready"],
         };
     }
 
     getMessage(parsed = {}) {
         const base = this.#config["message"];
-        
+
         const messages = {
             welcome_message: base["welcome_message"],
             report_instruction: base["report_instruction"],
@@ -75,8 +75,10 @@ class Config {
                 .replace("{report_id}", parsed.reportId || "#-")
                 .replace("{date}", parsed.date || "-")
                 .replace("{location}", parsed.location || "-"),
-            report_complete: base["report_complete"]
-                .replace("{report_id}", parsed.reportId || "#-"),
+            report_complete: base["report_complete"].replace(
+                "{report_id}",
+                parsed.reportId || "#-"
+            ),
             report_status_update: base["report_status_update"]
                 .replace("{report_id}", parsed.reportId || "#-")
                 .replace("{status}", parsed.status || "-")
@@ -88,7 +90,7 @@ class Config {
             info_not_found: base["info_not_found"],
             info_found: base["info_found"]
                 .replace("{title}", parsed.title || "-")
-                .replace("{content}", parsed.content || "-")
+                .replace("{content}", parsed.content || "-"),
         };
 
         return messages;
