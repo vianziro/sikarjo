@@ -1,0 +1,183 @@
+[app]
+name = "SI KARJO"
+port = 3333
+environment = "development" # development atau production
+log_level = "info"
+
+[bot_setting]
+request_timeout = 60000 # 1 menit, dalam milliseconds
+timezone = "Asia/Jakarta" # Harus sinkron dengan zona waktu database
+
+[webhook]
+enabled = true
+token = "waha123" # Token untuk validasi webhook
+endpoint = "/webhook"
+
+[waha]
+hostname = "waha.sepyankristanto.my.id"
+base_url = "https://waha.sepyankristanto.my.id"
+api_key = "waha123"
+
+[database]
+host = "103.109.210.102"
+port = 8005
+name = "karjo"
+username = "postgres"
+password = "P4ssw0rd12345"
+
+[language]
+bot_ready = "SI KARJO Bot siap melayani!"
+
+[message]
+welcome_message = """
+Selamat datang di SI KARJO (Sistem Informasi Keluhan dan Aspirasi Rakyat Online)
+
+Silakan pilih menu:
+1. Laporan Masalah
+2. Informasi
+"""
+
+report_instruction = """
+Silakan tuliskan laporan Anda dengan format:
+[Deskripsi Masalah]
+[Lokasi Detail]
+
+Contoh:
+Jalan berlubang di depan rumah warga
+Jl. Kenanga RT 02 RW 03
+"""
+
+report_received = """
+� Laporan Anda telah diterima
+
+ID Laporan: #{report_id}
+📅 Tanggal: {date}
+📍 Lokasi: {location}
+
+Status: Sedang diproses
+Silakan kirim foto untuk melengkapi laporan.
+"""
+
+report_complete = """
+✅ Laporan #{report_id} telah lengkap
+
+Terima kasih atas partisipasi Anda dalam melaporkan masalah di desa kita.
+Laporan Anda akan segera kami proses.
+"""
+
+# Template pesan lama dari sistem presensi (tidak digunakan)
+# must_live_location = """
+# Tolong gunakan live location!
+# """
+
+# forward_forbidden = """
+# Tolong jangan forward lokasi!
+# """
+
+# id_not_found = """
+# Nomor anda tidak ditemukan di database
+# Tolong tulis nomor ID anda
+# NIS untuk Siswa & NIK untuk Pegawai
+# """
+
+# radius_too_far = """
+# Jarak terlalu jauh dari tempat pusat!
+# """
+
+# id_cannot_search = """
+# ID Yang diberikan tidak ditemukan!
+# """
+
+# id_already_defined = """
+# ID Yang diberikan sudah mempunyai nomor telepon!
+# """
+
+# success_define_number = """
+# Sukses mengganti nomor telepon!
+# Selamat Datang {shift.name} {user.name}
+# """
+
+# command_usage = """
+# Perintah yang tersedia
+# - check in (Untuk melakukan checkin absensi)
+# - check out (Untuk melakukan checout absensi)
+# - status_absen (Untuk melihat status absensi hari ini jika ada)
+# - cek_presensi (Untuk melihat report absensi maksimal seminggu kebelakang)
+# """
+
+# already_check_in = """
+# Sudah check-in
+# """
+
+# not_checkin_time_before = """
+# Belum memasuki waktu untuk check-in
+# Waktu check-in mulai di jam {checkin.hour}:{checkin.minute}
+# """
+
+# not_checkin_time_after = """
+# Sudah melewati waktu untuk check-in
+# Waktu check-in selesai di jam {checkin.hour}:{checkin.minute}
+# """
+
+# send_location = """
+# Silahkan kirim lokasi
+# """
+
+# info_send_date_range_for_report = """
+# Silahkan kirim interval tanggal 
+# dengan format seperti dibawah:
+# dd/mm/yyyy - dd/mm/yyyy
+
+# Contoh:
+# 20/12/2023 - 30/12/2023
+
+# Catatan: 
+# Maksimal interval penarikan data abensi adalah 7 hari kebelakang
+# """
+
+# already_check_out = """
+# Sudah check-out
+# """
+
+# not_checkout_time_before = """
+# Belum memasuki waktu untuk check-out
+# Waktu check-out mulai di jam {checkout.hour}:{checkout.minute}
+# """
+
+# not_checkout_time_after = """
+# Sudah melewati waktu untuk check-out
+# Waktu check-out selesai di jam {checkout.hour}:{checkout.minute}
+# """
+
+# not_yet_checkin = """
+# Belum check-in
+# """
+
+report_status_update = """
+📢 Update Status Laporan #{report_id}
+
+Status baru: {status}
+Diperbarui pada: {date}
+
+{additional_notes}
+"""
+
+message_template = """
+*== SI KARJO - {village_name} ==*
+
+{message}
+
+*== Terima Kasih ==*
+"""
+
+info_not_found = """
+❌ Maaf, informasi yang Anda cari tidak ditemukan.
+Silakan coba dengan kata kunci lain atau hubungi admin desa untuk informasi lebih lanjut.
+"""
+
+info_found = """
+📚 Informasi yang Anda cari:
+
+{title}
+{content}
+"""

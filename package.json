@@ -1,0 +1,37 @@
+{
+    "name": "si-karjo",
+    "version": "1.0.0",
+    "description": "Sistem Informasi Keluhan dan Aspirasi Rakyat Online menggunakan WhatsApp Gateway",
+    "main": "index.js",
+    "scripts": {
+        "start": "node index.js",
+        "dev": "nodemon index.js",
+        "test": "mocha"
+    },
+    "keywords": [
+        "whatsapp-bot",
+        "waha",
+        "desa",
+        "laporan-warga",
+        "sistem-pengaduan"
+    ],
+    "author": "Sepyan Kristanto <vianzir0@icloud.com>",
+    "license": "MIT",
+    "dependencies": {
+        "axios": "^1.7.2",
+        "cors": "^2.8.5",
+        "express": "^4.18.2",
+        "luxon": "^3.3.0",
+        "markdown-it": "^13.0.2",
+        "moment": "^2.30.1",
+        "morgan": "^1.10.0",
+        "pg": "^8.11.3",
+        "toml": "^3.0.0",
+        "winston": "^3.10.0"
+    },
+    "devDependencies": {
+        "mocha": "^10.2.0",
+        "nodemon": "^3.0.1",
+        "eslint": "^8.50.0"
+    }
+}
